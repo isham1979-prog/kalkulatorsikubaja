@@ -2,7 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Siku Baja Ringan" />
   <title>Kalkulator Siku Baja Ringan</title>
   <style>
     :root {
@@ -33,17 +38,23 @@
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -54,7 +65,7 @@
     .app-header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
-      padding: 16px 20px;
+      padding: 14px 16px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
       position: sticky;
       top: 0;
@@ -68,19 +79,20 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: var(--orange);
       display: flex;
       align-items: center;
@@ -90,22 +102,31 @@
     }
 
     .brand h1 {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
     .brand p {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: #cbd5e1;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .header-actions {
+        width: auto;
+      }
+      .brand h1 {
+        font-size: 1.15rem;
+      }
     }
 
     .btn {
@@ -113,60 +134,67 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       border: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, transform 0.1s ease;
       font-family: inherit;
+      flex: 1;
+      white-space: nowrap;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    @media (min-width: 560px) {
+      .btn {
+        flex: none;
+        padding: 10px 14px;
+      }
     }
 
-    .btn-primary {
-      background: var(--orange);
-      color: #ffffff;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--orange); color: #ffffff; }
     .btn-primary:hover { background: #c2410c; }
-
-    .btn-secondary {
-      background: #334155;
-      color: #ffffff;
-    }
+    .btn-secondary { background: #334155; color: #ffffff; }
     .btn-secondary:hover { background: #475569; }
-
     .btn-link {
       background: transparent;
       color: var(--blue);
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 4px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex: none;
     }
     .btn-link:hover { text-decoration: underline; }
 
-    /* Layout Utama */
+    /* Container & Responsive Grid */
     .container {
-      max-width: 1200px;
       width: 100%;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 14px 12px 24px;
       flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 20px 18px 28px;
+      }
     }
 
     .layout-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 16px;
       align-items: start;
+      width: 100%;
     }
 
     @media (min-width: 960px) {
       .layout-grid {
-        grid-template-columns: 360px 1fr;
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 20px;
       }
     }
 
@@ -177,14 +205,21 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
+      width: 100%;
     }
 
     .card-pad {
-      padding: 18px;
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .card-pad {
+        padding: 18px;
+      }
     }
 
     .card-header {
-      padding: 14px 18px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border-light);
       display: flex;
       flex-wrap: wrap;
@@ -193,8 +228,14 @@
       gap: 8px;
     }
 
+    @media (min-width: 640px) {
+      .card-header {
+        padding: 14px 18px;
+      }
+    }
+
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--navy);
       display: flex;
@@ -216,7 +257,7 @@
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .field {
@@ -226,7 +267,7 @@
     }
 
     .field-divider {
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-light);
     }
 
@@ -234,11 +275,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .field label {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: #1e293b;
     }
@@ -246,18 +287,18 @@
     .num-wrap {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .num-input {
-      width: 78px;
-      padding: 7px 9px;
+      width: 72px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface-alt);
       color: var(--navy);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       text-align: right;
       font-family: inherit;
@@ -270,8 +311,13 @@
       background: #ffffff;
     }
 
+    .num-input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .unit {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-soft);
       min-width: 22px;
@@ -290,7 +336,6 @@
       line-height: 1.4;
     }
 
-    /* Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -299,7 +344,7 @@
       border-radius: 999px;
       background: #cbd5e1;
       outline: none;
-      margin: 4px 0;
+      margin: 2px 0;
       cursor: pointer;
     }
 
@@ -325,11 +370,16 @@
       cursor: pointer;
     }
 
+    input[type="range"]:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     /* Segmented Toggle Buttons */
     .seg-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 5px;
       padding: 4px;
       background: #e2e8f0;
       border-radius: 10px;
@@ -338,15 +388,16 @@
     .seg-btn {
       border: none;
       background: transparent;
-      padding: 9px 8px;
+      padding: 8px 6px;
       border-radius: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
       transition: all 0.15s ease;
       font-family: inherit;
       text-align: center;
+      line-height: 1.25;
     }
 
     .seg-btn.active {
@@ -355,21 +406,7 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     }
 
-    .sub-panel {
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Switch Toggle */
+    /* Switch */
     .switch-row {
       display: flex;
       align-items: center;
@@ -380,8 +417,8 @@
     .switch {
       position: relative;
       display: inline-block;
-      width: 46px;
-      height: 26px;
+      width: 44px;
+      height: 24px;
       flex-shrink: 0;
     }
 
@@ -403,8 +440,8 @@
     .switch-slider:before {
       position: absolute;
       content: "";
-      height: 20px;
-      width: 20px;
+      height: 18px;
+      width: 18px;
       left: 3px;
       bottom: 3px;
       background: #ffffff;
@@ -413,44 +450,39 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
 
-    .switch input:checked + .switch-slider {
-      background: var(--orange);
-    }
+    .switch input:checked + .switch-slider { background: var(--orange); }
+    .switch input:checked + .switch-slider:before { transform: translateX(20px); }
 
-    .switch input:checked + .switch-slider:before {
-      transform: translateX(20px);
-    }
-
-    /* Tips Box */
     .tips-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: var(--radius);
-      padding: 14px 16px;
-      font-size: 0.78rem;
+      padding: 12px 14px;
+      font-size: 0.76rem;
       color: #78350f;
-      margin-top: 14px;
+      margin-top: 12px;
+      line-height: 1.45;
     }
-    .tips-box strong {
-      color: #92400e;
-    }
+    .tips-box strong { color: #92400e; }
 
-    /* Metric Grid */
+    /* Output Metrics Grid */
     .right-stack {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     @media (min-width: 640px) {
       .metrics-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
       }
     }
 
@@ -458,27 +490,33 @@
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .metric-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-soft);
     }
 
     .metric-value {
-      font-size: 1.3rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--navy);
-      margin-top: 4px;
+      margin-top: 3px;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .metric-value { font-size: 1.28rem; }
     }
 
     .metric-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-soft);
       margin-top: 2px;
     }
@@ -493,65 +531,54 @@
       color: #ffffff;
     }
     .metric-dark .metric-label { color: #cbd5e1; }
-    .metric-dark .metric-value { color: #ffffff; font-size: 1.45rem; }
+    .metric-dark .metric-value { color: #ffffff; font-size: 1.32rem; }
     .metric-dark .metric-sub { color: #cbd5e1; }
 
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       background: var(--orange);
       color: #ffffff;
+      white-space: nowrap;
     }
 
-    .metric-orange {
-      background: var(--orange-bg);
-      border-color: var(--orange-border);
-    }
+    .metric-orange { background: var(--orange-bg); border-color: var(--orange-border); }
     .metric-orange .metric-label { color: #c2410c; }
     .metric-orange .metric-value { color: #7c2d12; }
     .metric-orange .metric-sub { color: #9a3412; }
 
-    .metric-blue {
-      background: var(--blue-bg);
-      border-color: var(--blue-border);
-    }
+    .metric-blue { background: var(--blue-bg); border-color: var(--blue-border); }
     .metric-blue .metric-label { color: #0369a1; }
     .metric-blue .metric-value { color: #0c4a6e; }
     .metric-blue .metric-sub { color: #0369a1; font-weight: 700; }
 
-    .metric-red {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-    }
+    .metric-red { background: var(--red-bg); border-color: var(--red-border); }
     .metric-red .metric-label { color: #b91c1c; }
     .metric-red .metric-value { color: #7f1d1d; }
     .metric-red .metric-sub { color: #991b1b; }
 
-    .metric-green-text {
-      color: #047857;
-    }
+    .metric-green-text { color: #047857 !important; }
 
     .flex-between {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Diagram Area */
+    /* Blueprint SVG Area */
     .blueprint {
       background-color: #f8fafc;
       background-image:
         linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
       background-size: 20px 20px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 8px;
+      width: 100%;
     }
 
     .blueprint svg {
@@ -564,8 +591,8 @@
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.74rem;
+      gap: 10px;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -573,11 +600,11 @@
     .legend-item {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .line-swatch {
-      width: 18px;
+      width: 16px;
       height: 0;
       border-top: 3px solid var(--green);
       display: inline-block;
@@ -590,22 +617,23 @@
     /* Table */
     .table-wrap {
       overflow-x: auto;
-      padding: 0 18px 18px 18px;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 14px 14px;
     }
 
     .table-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-muted);
-      margin: 14px 0 8px 0;
+      margin: 12px 0 8px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-align: left;
     }
 
@@ -616,41 +644,33 @@
     }
 
     th {
-      padding: 9px 10px;
+      padding: 8px;
       font-weight: 700;
       color: #334155;
       white-space: nowrap;
     }
 
     td {
-      padding: 9px 10px;
+      padding: 8px;
       border-bottom: 1px solid var(--border-light);
       color: var(--text-muted);
       vertical-align: top;
     }
 
-    .td-bold {
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-    }
+    .td-bold { font-weight: 700; color: var(--navy); }
+    .td-dist { font-weight: 800; color: #c2410c; white-space: nowrap; }
 
-    .td-dist {
-      font-weight: 800;
-      color: #c2410c;
-      white-space: nowrap;
-    }
-
-    /* Guides Grid */
+    /* Guides */
     .guides-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 12px;
     }
 
     @media (min-width: 640px) {
       .guides-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 14px;
       }
     }
 
@@ -666,61 +686,36 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
+      gap: 8px;
+      padding: 9px 10px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    .guide-item-orange {
-      background: var(--orange-bg);
-      border: 1px solid #fed7aa;
-    }
-
-    .guide-item-blue {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-    }
-
-    .guide-item-title {
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .guide-item-note {
-      font-size: 0.72rem;
-      color: var(--text-soft);
-      margin-top: 2px;
-    }
+    .guide-item-orange { background: var(--orange-bg); border: 1px solid #fed7aa; }
+    .guide-item-blue { background: #f0f9ff; border: 1px solid #bae6fd; }
+    .guide-item-title { font-weight: 700; color: var(--navy); }
+    .guide-item-note { font-size: 0.71rem; color: var(--text-soft); margin-top: 2px; }
 
     .guide-pill {
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 0.72rem;
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-size: 0.71rem;
       font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .pill-orange {
-      background: #ffedd5;
-      color: #9a3412;
-    }
+    .pill-orange { background: #ffedd5; color: #9a3412; }
+    .pill-blue { background: #e0f2fe; color: #075985; }
 
-    .pill-blue {
-      background: #e0f2fe;
-      color: #075985;
-    }
-
-    /* Footer */
     .app-footer {
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--text-soft);
-      padding: 16px;
+      padding: 14px 12px;
       border-top: 1px solid var(--border-light);
       background: #ffffff;
-      margin-top: 20px;
     }
 
     /* Toast */
@@ -733,14 +728,15 @@
       pointer-events: none;
       background: var(--navy);
       color: #ffffff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
       transition: transform 0.25s ease, opacity 0.25s ease;
       z-index: 60;
-      white-space: nowrap;
+      max-width: 90vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -753,9 +749,9 @@
     @media print {
       body { background: #ffffff; }
       .no-print { display: none !important; }
-      .print-only { display: block; margin-bottom: 14px; border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; }
+      .print-only { display: block; margin-bottom: 12px; border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; }
       .layout-grid { display: block; }
-      .card { break-inside: avoid; margin-bottom: 14px; box-shadow: none; }
+      .card { break-inside: avoid; margin-bottom: 12px; box-shadow: none; }
       .metrics-grid { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
@@ -767,14 +763,14 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 4h16L4 20V4z"></path>
             <path d="M4 4v16"></path>
           </svg>
         </div>
         <div>
           <h1>Kalkulator Siku Baja Ringan</h1>
-          <p>Hitung dimensi, pola tekuk V-Notch, titik dynabolt &amp; estimasi bahan (100% Offline)</p>
+          <p>Hitung dimensi, pola tekuk V-Notch, dynabolt &amp; estimasi bahan</p>
         </div>
       </div>
       <div class="header-actions">
@@ -801,8 +797,18 @@
           </div>
 
           <div class="card-pad form-stack">
-            <!-- Input a -->
+            <!-- Metode Rangkai -->
             <div class="field">
+              <label>Metode Rangkai / Potong</label>
+              <div class="seg-group">
+                <button id="btnMethodSingle" type="button" class="seg-btn active">1 Batang Utuh (a-b-c)</button>
+                <button id="btnMethodSplit" type="button" class="seg-btn">Pisah (ab + c)</button>
+              </div>
+              <p id="methodDesc" class="help-text">1 batang utuh ditekuk di <strong>ab</strong> &amp; <strong>ac</strong>. Lidah tekuk <strong>1×</strong> di ujung akhir <strong>c</strong>.</p>
+            </div>
+
+            <!-- Input a -->
+            <div class="field field-divider">
               <div class="field-row">
                 <label for="inputA">Panjang Dudukan Atas (a)</label>
                 <div class="num-wrap">
@@ -823,47 +829,12 @@
               <label>Mode Perhitungan</label>
               <div class="seg-group">
                 <button id="btnModeAuto" type="button" class="seg-btn active">Otomatis Proporsional</button>
-                <button id="btnModeManual" type="button" class="seg-btn">Kustom Manual</button>
+                <button id="btnModeCustom" type="button" class="seg-btn">Kustom Sudut</button>
               </div>
-              <p id="modeDesc" class="help-text">Menggunakan rasio kuat: <strong>b = 1,25 × a</strong> dan <strong>c = 1,45 × a</strong>.</p>
+              <p id="modeDesc" class="help-text">Rasio kuat: <strong>b = 1,25 × a</strong> dan <strong>c = 1,45 × a</strong>.</p>
             </div>
 
-            <!-- Sub-panel Kustom Manual (b dan c aktif) -->
-            <div id="manualPanel" class="sub-panel hidden">
-              <div class="field">
-                <div class="field-row">
-                  <label for="inputB">Tiang Dinding Total (b)</label>
-                  <div class="num-wrap">
-                    <input id="inputB" class="num-input" type="number" min="15" max="150" step="0.5" value="56.5" />
-                    <span class="unit">cm</span>
-                  </div>
-                </div>
-                <input id="sliderB" type="range" min="15" max="150" step="0.5" value="56.5" />
-              </div>
-
-              <div class="field">
-                <div class="field-row">
-                  <label for="inputC">Panjang Skur Bersih (c)</label>
-                  <div class="num-wrap">
-                    <input id="inputC" class="num-input" type="number" min="15" max="180" step="0.5" value="65.5" />
-                    <span class="unit">cm</span>
-                  </div>
-                </div>
-                <input id="sliderC" type="range" min="15" max="180" step="0.5" value="65.5" />
-              </div>
-            </div>
-
-            <!-- Metode Rangkai / Potong -->
-            <div class="field field-divider">
-              <label>Metode Rangkai / Potong</label>
-              <div class="seg-group">
-                <button id="btnMethodSingle" type="button" class="seg-btn active">1 Batang Utuh (a-b-c)</button>
-                <button id="btnMethodSplit" type="button" class="seg-btn">Pisah (ab + c)</button>
-              </div>
-              <p id="methodDesc" class="help-text">1 batang utuh ditekuk di sudut <strong>ab</strong> dan <strong>ac</strong>. Lidah tekuk hanya 1× di ujung akhir <strong>c</strong>.</p>
-            </div>
-
-            <!-- Sudut ab & ac -->
+            <!-- Sudut ab -->
             <div class="field field-divider">
               <div class="field-row">
                 <label for="inputAngleAB">Sudut ab (Siku Atas)</label>
@@ -880,48 +851,40 @@
               </div>
             </div>
 
+            <!-- Sudut ac -->
             <div class="field">
-              <div class="switch-row">
-                <label for="toggleManualAC">Atur Sudut ac Manual</label>
-                <label class="switch">
-                  <input id="toggleManualAC" type="checkbox" />
-                  <span class="switch-slider"></span>
-                </label>
+              <div class="field-row">
+                <label for="inputAngleAC">Sudut ac (Skur–Atas)</label>
+                <div class="num-wrap">
+                  <input id="inputAngleAC" class="num-input" type="number" min="25" max="65" step="0.5" value="46.4" disabled />
+                  <span class="unit">°</span>
+                </div>
               </div>
-              <div id="acControlWrap">
-                <div class="field-row">
-                  <span class="help-text">Sudut ac (Skur–Atas)</span>
-                  <div class="num-wrap">
-                    <input id="inputAngleAC" class="num-input" type="number" min="25" max="65" step="0.5" value="46.4" disabled />
-                    <span class="unit">°</span>
-                  </div>
-                </div>
-                <input id="sliderAngleAC" type="range" min="25" max="65" step="0.5" value="46.4" disabled />
-                <div class="range-labels">
-                  <span>25°</span>
-                  <span id="acHint" style="font-weight:700; color:#0284c7;">bc: 43,6°</span>
-                  <span>65°</span>
-                </div>
+              <input id="sliderAngleAC" type="range" min="25" max="65" step="0.5" value="46.4" disabled />
+              <div class="range-labels">
+                <span>25°</span>
+                <span id="acHint" style="font-weight:700; color:#0284c7;">bc: 43,6°</span>
+                <span>65°</span>
               </div>
             </div>
 
-            <!-- Tinggi Profil H (untuk V-Notch) -->
+            <!-- Tinggi Sayap Profil H -->
             <div class="field field-divider">
               <div class="field-row">
-                <label for="inputProfileH">Tinggi Profil / Sayap (H)</label>
+                <label for="inputProfileH">Tinggi Sayap / Profil (H)</label>
                 <div class="num-wrap">
-                  <input id="inputProfileH" class="num-input" type="number" min="2" max="12" step="0.5" value="7.5" />
+                  <input id="inputProfileH" class="num-input" type="number" min="2" max="10" step="0.5" value="3.5" />
                   <span class="unit">cm</span>
                 </div>
               </div>
-              <input id="sliderProfileH" type="range" min="2" max="12" step="0.5" value="7.5" />
-              <p class="help-text">Default <strong>7,5 cm (C75)</strong>. Ubah ke 3,5 cm jika menekuk ke arah sayap pendek.</p>
+              <input id="sliderProfileH" type="range" min="2" max="10" step="0.5" value="3.5" />
+              <p class="help-text">Default <strong>3,5 cm</strong> (sayap kanal C75). Rumus: 2 × H × tan((180−sudut)/2).</p>
             </div>
 
             <!-- Toggle Lidah Tekuk -->
             <div class="field field-divider">
               <div class="switch-row">
-                <label for="toggleTab">Lidah Tekuk / Coakan Skur</label>
+                <label for="toggleTab">Sertakan Lidah Tekuk (2,5 cm)</label>
                 <label class="switch">
                   <input id="toggleTab" type="checkbox" checked />
                   <span class="switch-slider"></span>
@@ -933,10 +896,10 @@
             <!-- Jumlah Siku -->
             <div class="field field-divider">
               <div class="field-row">
-                <label for="inputQty">Jumlah Siku</label>
+                <label for="inputQty">Jumlah Siku (N)</label>
                 <div class="num-wrap">
                   <input id="inputQty" class="num-input" type="number" min="1" max="50" step="1" value="2" />
-                  <span class="unit">bh</span>
+                  <span class="unit">pcs</span>
                 </div>
               </div>
               <input id="sliderQty" type="range" min="1" max="20" step="1" value="2" />
@@ -945,14 +908,14 @@
         </div>
 
         <div class="tips-box">
-          <strong>Tips Perakitan Kuat:</strong> Pada sudut lipat V-Notch, potong hanya bagian sayap/sisi dan <strong>jangan memotong punggung kanal C</strong> agar kekuatan siku maksimal menahan beban ungkit.
+          <strong>Tips Perakitan Kuat:</strong> Saat memotong coakan <strong>V-Notch</strong>, potong hanya bagian sayap/sisi dan <strong>jangan memotong punggung datar kanal C</strong> agar siku tetap utuh menahan beban.
         </div>
       </aside>
 
       <!-- PANEL HASIL & DIAGRAM (KANAN) -->
       <section class="right-stack">
 
-        <!-- Kartu Hasil Perhitungan -->
+        <!-- Kartu Metrik Output -->
         <div class="metrics-grid">
           <div class="metric">
             <div class="metric-label">Dudukan Atas (a)</div>
@@ -965,7 +928,7 @@
           <div class="metric">
             <div class="metric-label">Segitiga Efektif</div>
             <div id="outBEff" class="metric-value">47,3 cm</div>
-            <div class="metric-sub">b<sub>efektif</sub></div>
+            <div class="metric-sub">b<sub>ef</sub></div>
           </div>
           <div class="metric">
             <div class="metric-label">Ekor Bawah (e)</div>
@@ -975,12 +938,12 @@
           <div class="metric metric-dark metric-span-2">
             <div class="flex-between">
               <span class="metric-label">Panjang Skur Miring (c)</span>
-              <span id="outAngleBadge" class="badge">ab 90° | ac 46,4° | bc 43,6°</span>
+              <span id="outAngleBadge" class="badge">ac 46,4° | bc 43,6°</span>
             </div>
-            <div class="flex-between" style="margin-top:8px; align-items:flex-end;">
+            <div class="flex-between" style="margin-top:6px; align-items:flex-end;">
               <div>
                 <div id="outCCut" class="metric-value">67,8 cm</div>
-                <div id="outCCutNote" class="metric-sub">Panjang potong (+1× lidah 2,5 cm)</div>
+                <div id="outCCutNote" class="metric-sub">Skur potong (+1× lidah 2,5 cm)</div>
               </div>
               <div style="text-align:right;">
                 <div class="metric-sub">Skur bersih</div>
@@ -992,14 +955,14 @@
           <div class="metric metric-red metric-span-2">
             <div class="flex-between">
               <div>
-                <div class="metric-label">Coakan V-Notch (ab)</div>
-                <div id="outVCutAB" class="metric-value">15,0 cm</div>
-                <div id="outVCutSub" class="metric-sub">Profil H = 7,5 cm</div>
+                <div class="metric-label">V-Notch ab (Sudut Atas)</div>
+                <div id="outVCutAB" class="metric-value">7,0 cm</div>
+                <div id="outVCutABSide" class="metric-sub">3,5 cm kiri / 3,5 cm kanan</div>
               </div>
               <div style="text-align:right;">
-                <div class="metric-label metric-green-text">V-Notch (ac)</div>
-                <div id="outVCutAC" class="metric-value metric-green-text">4,2 cm</div>
-                <div id="outBendSub" class="metric-sub metric-green-text">Tekuk ab 90°</div>
+                <div class="metric-label metric-green-text">V-Notch ac (Skur)</div>
+                <div id="outVCutAC" class="metric-value metric-green-text">16,3 cm</div>
+                <div id="outVCutACSide" class="metric-sub metric-green-text">8,2 cm kiri / 8,2 cm kanan</div>
               </div>
             </div>
           </div>
@@ -1017,7 +980,7 @@
           </div>
         </div>
 
-        <!-- Diagram 1: Diagram Teknis Siku Jadi -->
+        <!-- Diagram Teknis SVG 1: Siku Jadi -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Diagram Teknis Siku Jadi (Real-Time)</h2>
@@ -1027,19 +990,19 @@
             </div>
           </div>
           <div class="blueprint">
-            <svg id="svgBracket" viewBox="0 0 640 440" role="img" aria-label="Diagram teknis siku jadi"></svg>
+            <svg id="svgBracket" viewBox="0 0 640 430" role="img" aria-label="Diagram teknis siku jadi"></svg>
           </div>
         </div>
 
-        <!-- Diagram 2: Pola Marking & Garis Potong (Teknik Tekuk) -->
+        <!-- Diagram Teknis SVG 2: Pola Marking -->
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Pola Marking &amp; Garis Potong (Teknik Tekuk)</h2>
-              <p class="help-text">Bentangan datar dari ujung 0 cm sesuai metode rangkai</p>
+              <h2 class="card-title">Pola Marking Bentangan Datar (Teknik Tekuk)</h2>
+              <p class="help-text">Diukur kumulatif dari ujung 0 cm sesuai metode rangkai</p>
             </div>
             <div class="legend">
-              <div class="legend-item"><span class="line-swatch line-swatch-red"></span>Potong Sayap (V-Notch)</div>
+              <div class="legend-item"><span class="line-swatch line-swatch-red"></span>Coakan V-Notch</div>
               <div class="legend-item"><span class="line-swatch"></span>Garis Lipat Punggung</div>
             </div>
           </div>
@@ -1047,9 +1010,9 @@
             <svg id="svgMarking" viewBox="0 0 700 280" role="img" aria-label="Diagram pola marking baja ringan"></svg>
           </div>
 
-          <!-- Tabel Daftar Marking & Potong Kumulatif -->
+          <!-- Tabel Daftar Marking & Potong -->
           <div class="table-wrap">
-            <div class="table-title">Tabel Daftar Marking &amp; Potong Kumulatif (Dari Ujung 0 cm)</div>
+            <div class="table-title">Tabel Daftar Marking &amp; Potong (Dari Ujung 0 cm)</div>
             <table>
               <thead>
                 <tr>
@@ -1073,7 +1036,7 @@
 
           <div class="card card-pad">
             <h3 class="card-title"><span class="dot dot-blue"></span>Titik Sekrup Baja Ringan (Roofing)</h3>
-            <p class="help-text" style="margin-top:4px;">Pasang minimal <strong>2 sekrup</strong> per sambungan agar rangka tidak melintir.</p>
+            <p class="help-text" style="margin-top:4px;">Pasang minimal <strong>2 sekrup</strong> per titik sambungan agar tidak melintir.</p>
             <ul id="listScrews" class="guide-list"></ul>
           </div>
         </div>
@@ -1083,7 +1046,7 @@
   </main>
 
   <footer class="app-footer no-print">
-    Kalkulator Siku Baja Ringan &bull; Berjalan 100% lokal &amp; offline tanpa koneksi internet.
+    Kalkulator Siku Baja Ringan &bull; 100% HTML Mandiri (Siap GitHub Pages &amp; Offline)
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite">Ringkasan potong berhasil disalin!</div>
@@ -1092,64 +1055,42 @@
     document.addEventListener('DOMContentLoaded', function () {
       'use strict';
 
-      // Helper aman
-      function byId(id) {
-        return document.getElementById(id);
-      }
-
+      function byId(id) { return document.getElementById(id); }
       function clamp(val, min, max) {
         if (!Number.isFinite(val)) return min;
         return Math.min(max, Math.max(min, val));
       }
-
-      function deg2rad(deg) {
-        return (deg * Math.PI) / 180;
-      }
-
-      function rad2deg(rad) {
-        return (rad * 180) / Math.PI;
-      }
-
+      function deg2rad(deg) { return (deg * Math.PI) / 180; }
+      function rad2deg(rad) { return (rad * 180) / Math.PI; }
       function fmt(num, decimals) {
         var d = typeof decimals === 'number' ? decimals : 1;
         if (!Number.isFinite(num)) return '0';
         return num.toFixed(d).replace('.', ',');
       }
 
-      // State aplikasi
       var state = {
-        a: 45,
-        mode: 'auto',       // 'auto' | 'manual'
-        bManual: 56.3,
-        cManual: 65.3,
         method: 'single',   // 'single' | 'split'
+        a: 45,
+        mode: 'auto',       // 'auto' | 'custom'
         angleAB: 90,
-        manualAC: false,
         angleAC: 46.4,
-        profileH: 7.5,      // cm (C75 = 7.5 cm)
+        profileH: 3.5,      // sayap kanal C75 = 3.5 cm
         useTab: true,
         tabSize: 2.5,
         qty: 2
       };
 
-      // Referensi elemen DOM
       var el = {
-        inputA: byId('inputA'),
-        sliderA: byId('sliderA'),
-        btnModeAuto: byId('btnModeAuto'),
-        btnModeManual: byId('btnModeManual'),
-        modeDesc: byId('modeDesc'),
-        manualPanel: byId('manualPanel'),
-        inputB: byId('inputB'),
-        sliderB: byId('sliderB'),
-        inputC: byId('inputC'),
-        sliderC: byId('sliderC'),
         btnMethodSingle: byId('btnMethodSingle'),
         btnMethodSplit: byId('btnMethodSplit'),
         methodDesc: byId('methodDesc'),
+        inputA: byId('inputA'),
+        sliderA: byId('sliderA'),
+        btnModeAuto: byId('btnModeAuto'),
+        btnModeCustom: byId('btnModeCustom'),
+        modeDesc: byId('modeDesc'),
         inputAngleAB: byId('inputAngleAB'),
         sliderAngleAB: byId('sliderAngleAB'),
-        toggleManualAC: byId('toggleManualAC'),
         inputAngleAC: byId('inputAngleAC'),
         sliderAngleAC: byId('sliderAngleAC'),
         acHint: byId('acHint'),
@@ -1172,9 +1113,9 @@
         outCCutNote: byId('outCCutNote'),
         outCNet: byId('outCNet'),
         outVCutAB: byId('outVCutAB'),
-        outVCutSub: byId('outVCutSub'),
+        outVCutABSide: byId('outVCutABSide'),
         outVCutAC: byId('outVCutAC'),
-        outBendSub: byId('outBendSub'),
+        outVCutACSide: byId('outVCutACSide'),
         outTotalOne: byId('outTotalOne'),
         outQtyLabel: byId('outQtyLabel'),
         outTotalAll: byId('outTotalAll'),
@@ -1199,80 +1140,53 @@
         }, 2500);
       }
 
-      // Perhitungan inti (aman dari NaN & pembagian nol)
       function hitung() {
         var a = clamp(Number(state.a), 15, 100);
         var angleAB = clamp(Number(state.angleAB), 60, 120);
         var radAB = deg2rad(angleAB);
-        var profileH = clamp(Number(state.profileH), 2, 12);
+        var profileH = clamp(Number(state.profileH), 2, 10);
         var qty = Math.round(clamp(Number(state.qty), 1, 50));
         var isSingle = state.method === 'single';
         var tabPerEnd = state.useTab ? state.tabSize : 0;
 
-        var b = 0;
+        var b = 1.25 * a;
         var bEff = 0;
         var tail = 0;
         var cNet = 0;
-        var angleAC = 45;
-        var angleBC = 45;
+        var angleAC = 46.4;
+        var angleBC = 43.6;
 
-        if (state.manualAC) {
-          // Hukum Sinus jika sudut ac diatur manual
+        if (state.mode === 'auto') {
+          var cRef = 1.45 * a;
+          bEff = Math.sqrt(Math.max(1, cRef * cRef - a * a));
+          tail = Math.max(0, b - bEff);
+          cNet = Math.sqrt(Math.max(1, a * a + bEff * bEff - 2 * a * bEff * Math.cos(radAB)));
+          var cosAC = clamp((a * a + cNet * cNet - bEff * bEff) / Math.max(0.001, 2 * a * cNet), -1, 1);
+          angleAC = rad2deg(Math.acos(cosAC));
+          angleBC = Math.max(1, 180 - angleAB - angleAC);
+        } else {
+          // Mode Kustom Sudut (Hukum Sinus)
           var maxAC = Math.max(25, 180 - angleAB - 15);
           angleAC = clamp(Number(state.angleAC), 25, maxAC);
           angleBC = Math.max(10, 180 - angleAB - angleAC);
           var sinBC = Math.max(0.05, Math.sin(deg2rad(angleBC)));
           bEff = a * (Math.sin(deg2rad(angleAC)) / sinBC);
           cNet = a * (Math.sin(radAB) / sinBC);
-          if (state.mode === 'manual') {
-            b = Math.max(bEff, clamp(Number(state.bManual), 15, 150));
-          } else {
-            b = Math.max(bEff, 1.25 * a);
-          }
+          b = Math.max(bEff, 1.25 * a);
           tail = Math.max(0, b - bEff);
-        } else if (state.mode === 'manual') {
-          // Mode Kustom Manual (input b dan c)
-          b = clamp(Number(state.bManual), 15, 150);
-          cNet = clamp(Number(state.cManual), 15, 180);
-          // Cari bEff dari Hukum Cosinus: bEff^2 - 2*a*cos(AB)*bEff + (a^2 - c^2) = 0
-          var p = 2 * a * Math.cos(radAB);
-          var disc = p * p - 4 * (a * a - cNet * cNet);
-          if (disc >= 0) {
-            bEff = clamp((p + Math.sqrt(disc)) / 2, 5, b);
-          } else {
-            bEff = Math.min(b, Math.max(5, a * 0.9));
-          }
-          // Hitung ulang cNet agar konsisten secara geometri dengan bEff
-          cNet = Math.sqrt(Math.max(1, a * a + bEff * bEff - 2 * a * bEff * Math.cos(radAB)));
-          tail = Math.max(0, b - bEff);
-          var cosACm = clamp((a * a + cNet * cNet - bEff * bEff) / Math.max(0.001, 2 * a * cNet), -1, 1);
-          angleAC = rad2deg(Math.acos(cosACm));
-          angleBC = Math.max(1, 180 - angleAB - angleAC);
-        } else {
-          // Mode Otomatis Proporsional: b = 1.25*a, c_ref = 1.45*a
-          b = 1.25 * a;
-          var cRef = 1.45 * a;
-          bEff = Math.sqrt(Math.max(1, cRef * cRef - a * a));
-          tail = Math.max(0, b - bEff);
-          cNet = Math.sqrt(Math.max(1, a * a + bEff * bEff - 2 * a * bEff * Math.cos(radAB)));
-          var cosACa = clamp((a * a + cNet * cNet - bEff * bEff) / Math.max(0.001, 2 * a * cNet), -1, 1);
-          angleAC = rad2deg(Math.acos(cosACa));
-          angleBC = Math.max(1, 180 - angleAB - angleAC);
         }
 
-        // Lebar coakan V-Notch = 2 * H * tan(sudut_tekuk / 2)
+        // V-Notch = 2 * H * tan((180 - sudut)/2)
         var bendAB = clamp(180 - angleAB, 1, 170);
         var bendAC = clamp(180 - angleAC, 1, 170);
         var vCutAB = 2 * profileH * Math.tan(deg2rad(bendAB / 2));
         var vCutAC = 2 * profileH * Math.tan(deg2rad(bendAC / 2));
 
-        // Batasi visual V-Notch text tetap masuk akal
         var cCut = isSingle ? (cNet + tabPerEnd) : (cNet + 2 * tabPerEnd);
         var totalOneCm = a + b + cCut;
         var totalAllM = (totalOneCm * qty) / 100;
         var bars6m = Math.ceil(totalAllM / 6);
 
-        // Titik Dynabolt dinding (dari sudut atas a-b ke bawah)
         var dynabolts = [];
         var topD = Math.min(5, Math.max(3, b * 0.08));
         dynabolts.push({ label: 'Titik Atas (Tumpuan Utama)', pos: topD, note: 'Menahan gaya tarik terbesar' });
@@ -1286,7 +1200,6 @@
           note: 'Mencegah siku terungkit'
         });
 
-        // Titik sekrup baja ringan
         var screws = [
           {
             label: 'Sudut Atas (a–b)',
@@ -1296,16 +1209,15 @@
           {
             label: 'Ujung Skur Atas (di batang a)',
             pos: fmt(Math.max(1, a - 2)) + ' cm',
-            note: 'Sudut potong ' + fmt(angleAC) + '° (min. 2 sekrup)'
+            note: 'Sudut ' + fmt(angleAC) + '° (min. 2 sekrup)'
           },
           {
             label: 'Ujung Skur Bawah (di batang b)',
             pos: fmt(bEff) + ' cm',
-            note: 'Sudut potong ' + fmt(angleBC) + '° (min. 2 sekrup)'
+            note: 'Sudut ' + fmt(angleBC) + '° (min. 2 sekrup)'
           }
         ];
 
-        // Daftar marking kumulatif dari 0 cm
         var markingList = [];
         if (isSingle) {
           markingList.push({
@@ -1316,38 +1228,38 @@
           markingList.push({
             point: 'Tekuk 1 (Sudut ab)',
             dist: fmt(b) + ' cm',
-            action: 'Coak V-Notch ' + fmt(vCutAB) + ' cm, tekuk ' + fmt(bendAB, 0) + '° (punggung jangan dipotong)'
+            action: 'V-Notch ' + fmt(vCutAB) + ' cm (' + fmt(vCutAB / 2) + ' cm kiri/kanan), tekuk ' + fmt(bendAB, 0) + '°'
           });
           markingList.push({
             point: 'Tekuk 2 (Sudut ac)',
             dist: fmt(b + a) + ' cm',
-            action: 'Coak V-Notch ' + fmt(vCutAC) + ' cm, tekuk ' + fmt(bendAC, 0) + '° ke arah tiang b'
+            action: 'V-Notch ' + fmt(vCutAC) + ' cm (' + fmt(vCutAC / 2) + ' cm kiri/kanan), tekuk ' + fmt(bendAC, 0) + '°'
           });
           markingList.push({
             point: 'Potong Akhir (Ujung c)',
             dist: fmt(b + a + cCut) + ' cm',
             action: state.useTab
-              ? 'Potong putus (termasuk lidah tekuk ' + fmt(tabPerEnd) + ' cm untuk sekrup)'
+              ? 'Potong putus (termasuk lidah tekuk ' + fmt(tabPerEnd) + ' cm)'
               : 'Potong putus miring ' + fmt(angleBC) + '° tepat di titik b efektif'
           });
         } else {
           markingList.push({
-            point: 'Potongan 1 — Awal',
+            point: 'Batang 1 — Awal',
             dist: '0,0 cm',
-            action: 'Batang utama (b + a): mulai dari ujung bawah tiang b'
+            action: 'Mulai dari ujung bawah tiang b'
           });
           markingList.push({
-            point: 'Potongan 1 — Tekuk ab',
+            point: 'Batang 1 — Tekuk ab',
             dist: fmt(b) + ' cm',
-            action: 'Coak V-Notch ' + fmt(vCutAB) + ' cm, tekuk ' + fmt(bendAB, 0) + '° (punggung jangan dipotong)'
+            action: 'V-Notch ' + fmt(vCutAB) + ' cm (' + fmt(vCutAB / 2) + ' cm kiri/kanan), tekuk ' + fmt(bendAB, 0) + '°'
           });
           markingList.push({
-            point: 'Potongan 1 — Potong Putus',
+            point: 'Batang 1 — Potong Putus',
             dist: fmt(b + a) + ' cm',
             action: 'Potong putus ujung dudukan atas a'
           });
           markingList.push({
-            point: 'Potongan 2 — Skur (c)',
+            point: 'Batang 2 — Skur (c)',
             dist: '0,0 – ' + fmt(cCut) + ' cm',
             action: state.useTab
               ? 'Termasuk 2× lidah ' + fmt(tabPerEnd) + ' cm; sudut atas ' + fmt(angleAC) + '° & bawah ' + fmt(angleBC) + '°'
@@ -1366,15 +1278,10 @@
         };
       }
 
-      // Render Diagram 1: Siku Jadi
       function renderBracketSVG(d) {
         if (!el.svgBracket) return;
-        var W = 640;
-        var H = 440;
-        var padLeft = 128;
-        var padRight = 84;
-        var padTop = 88;
-        var padBottom = 50;
+        var W = 640, H = 430;
+        var padLeft = 128, padRight = 84, padTop = 86, padBottom = 46;
 
         var dirAX = Math.sin(d.radAB);
         var dirAY = Math.cos(d.radAB);
@@ -1397,24 +1304,22 @@
         var midCY = (yBEff + yA) / 2;
         var segAngle = rad2deg(Math.atan2(yA - yBEff, xA - x0));
 
-        var arcR = 32;
-        var arcSX = x0;
-        var arcSY = y0 + arcR;
-        var arcEX = x0 + arcR * dirAX;
-        var arcEY = y0 + arcR * dirAY;
+        var arcR = 30;
+        var arcSX = x0, arcSY = y0 + arcR;
+        var arcEX = x0 + arcR * dirAX, arcEY = y0 + arcR * dirAY;
 
         var dynHtml = d.dynabolts.map(function (pt, idx) {
           var py = y0 + pt.pos * scale;
           return '<g>' +
             '<line x1="' + (x0 - 10) + '" y1="' + py + '" x2="' + (x0 + t * 0.5) + '" y2="' + py + '" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3,2"/>' +
             '<circle cx="' + (x0 - 2) + '" cy="' + py + '" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>' +
-            '<text x="' + (x0 - 14) + '" y="' + (py + 4) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#c2410c">D' + (idx + 1) + ': ' + fmt(pt.pos) + '</text>' +
+            '<text x="' + (x0 - 14) + '" y="' + (py + 4) + '" text-anchor="end" font-size="11" font-weight="700" fill="#c2410c">D' + (idx + 1) + ': ' + fmt(pt.pos) + '</text>' +
             '</g>';
         }).join('');
 
         var tailHtml = d.tail > 0.2 ? (
-          '<rect x="' + x0 + '" y="' + yBEff + '" width="' + t + '" height="' + (d.tail * scale) + '" fill="#fed7aa" fill-opacity="0.6" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2"/>' +
-          '<text x="' + (x0 + t + 10) + '" y="' + ((yBEff + yB) / 2 + 4) + '" font-size="10.5" font-weight="700" fill="#c2410c">Ekor: ' + fmt(d.tail) + ' cm</text>'
+          '<rect x="' + x0 + '" y="' + yBEff + '" width="' + t + '" height="' + (d.tail * scale) + '" fill="#fed7aa" fill-opacity="0.65" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2"/>' +
+          '<text x="' + (x0 + t + 10) + '" y="' + ((yBEff + yB) / 2 + 4) + '" font-size="11" font-weight="700" fill="#c2410c">Ekor: ' + fmt(d.tail) + ' cm</text>'
         ) : '';
 
         el.svgBracket.innerHTML =
@@ -1423,62 +1328,47 @@
               '<path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>' +
             '</marker>' +
           '</defs>' +
-          // Garis dinding
           '<line x1="' + (x0 - 3) + '" y1="' + (Math.min(y0, yA) - 24) + '" x2="' + (x0 - 3) + '" y2="' + (yB + 22) + '" stroke="#64748b" stroke-width="3.5"/>' +
           '<text x="' + (x0 - 10) + '" y="' + (Math.min(y0, yA) - 12) + '" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">DINDING</text>' +
-          // Batang b
           '<rect x="' + x0 + '" y="' + y0 + '" width="' + t + '" height="' + (d.b * scale) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" rx="1"/>' +
           tailHtml +
-          // Batang a
           '<line x1="' + (x0 + t * 0.5) + '" y1="' + y0 + '" x2="' + xA + '" y2="' + yA + '" stroke="#cbd5e1" stroke-width="' + t + '" stroke-linecap="square"/>' +
           '<line x1="' + (x0 + t * 0.5) + '" y1="' + y0 + '" x2="' + xA + '" y2="' + yA + '" stroke="#334155" stroke-width="1.5"/>' +
-          // Batang c
           '<line x1="' + (x0 + t * 0.5) + '" y1="' + yBEff + '" x2="' + xA + '" y2="' + yA + '" stroke="#e2e8f0" stroke-width="' + (t * 0.9) + '"/>' +
           '<line x1="' + (x0 + t * 0.5) + '" y1="' + yBEff + '" x2="' + xA + '" y2="' + yA + '" stroke="#334155" stroke-width="1.5"/>' +
-          // Busur sudut ab
           '<path d="M ' + arcSX + ' ' + arcSY + ' A ' + arcR + ' ' + arcR + ' 0 0 0 ' + arcEX + ' ' + arcEY + '" fill="none" stroke="#ea580c" stroke-width="2"/>' +
-          '<text x="' + (x0 + 38) + '" y="' + (y0 + 34) + '" font-size="11" font-weight="800" fill="#ea580c">' + fmt(d.angleAB, 0) + '°</text>' +
-          // Label a
+          '<text x="' + (x0 + 36) + '" y="' + (y0 + 32) + '" font-size="11" font-weight="800" fill="#ea580c">' + fmt(d.angleAB, 0) + '°</text>' +
           '<g transform="translate(' + ((x0 + xA) / 2) + ',' + ((y0 + yA) / 2 - 22) + ')">' +
             '<rect x="-48" y="-12" width="96" height="22" rx="6" fill="#0f172a"/>' +
             '<text x="0" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">a = ' + fmt(d.a) + ' cm</text>' +
           '</g>' +
-          // Dimensi b total
           '<line x1="' + (x0 - 94) + '" y1="' + y0 + '" x2="' + (x0 - 94) + '" y2="' + yB + '" stroke="#0f172a" stroke-width="1.4" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>' +
           '<line x1="' + (x0 - 98) + '" y1="' + y0 + '" x2="' + (x0 - 6) + '" y2="' + y0 + '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>' +
           '<line x1="' + (x0 - 98) + '" y1="' + yB + '" x2="' + (x0 - 6) + '" y2="' + yB + '" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>' +
           '<rect x="' + (x0 - 114) + '" y="' + ((y0 + yB) / 2 - 42) + '" width="22" height="84" rx="6" fill="#0f172a"/>' +
           '<text x="' + (x0 - 99) + '" y="' + ((y0 + yB) / 2) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" transform="rotate(-90 ' + (x0 - 99) + ' ' + ((y0 + yB) / 2) + ')">b = ' + fmt(d.b) + ' cm</text>' +
-          // Label c
           '<g transform="translate(' + (midCX + 14) + ',' + (midCY + 16) + ') rotate(' + segAngle + ')">' +
             '<rect x="-56" y="-12" width="112" height="22" rx="6" fill="#334155"/>' +
             '<text x="0" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">c = ' + fmt(d.cNet) + ' cm</text>' +
           '</g>' +
-          // Sudut ac & bc
-          '<text x="' + (xA - 10) + '" y="' + (yA + 22) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#0284c7">ac: ' + fmt(d.angleAC) + '°</text>' +
-          '<text x="' + (x0 + t + 10) + '" y="' + (yBEff - 10) + '" font-size="10.5" font-weight="800" fill="#0284c7">bc: ' + fmt(d.angleBC) + '°</text>' +
+          '<text x="' + (xA - 10) + '" y="' + (yA + 22) + '" text-anchor="end" font-size="11" font-weight="800" fill="#0284c7">ac: ' + fmt(d.angleAC) + '°</text>' +
+          '<text x="' + (x0 + t + 10) + '" y="' + (yBEff - 10) + '" font-size="11" font-weight="800" fill="#0284c7">bc: ' + fmt(d.angleBC) + '°</text>' +
           dynHtml +
-          // Titik sekrup baja ringan
           '<circle cx="' + (x0 + t * 0.5) + '" cy="' + (y0 + t * 0.35) + '" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
           '<circle cx="' + xA + '" cy="' + yA + '" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
           '<circle cx="' + (x0 + t * 0.5) + '" cy="' + yBEff + '" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>';
       }
 
-      // Render Diagram 2: Pola Marking & Garis Potong
       function renderMarkingSVG(d) {
         if (!el.svgMarking) return;
-        var W = 700;
-        var barX = 48;
-        var barW = W - 96;
-        var barY = 74;
-        var flangeH = 42;
+        var W = 700, barX = 48, barW = W - 96, barY = 74, flangeH = 42;
 
         if (d.isSingle) {
           var totalLen = d.b + d.a + d.cCut;
           var xF1 = barX + barW * (d.b / totalLen);
           var xF2 = barX + barW * ((d.b + d.a) / totalLen);
           var v1 = Math.max(12, Math.min(34, (d.vCutAB / totalLen) * barW * 1.2));
-          var v2 = Math.max(10, Math.min(30, (d.vCutAC / totalLen) * barW * 1.2));
+          var v2 = Math.max(12, Math.min(36, (d.vCutAC / totalLen) * barW * 1.2));
           var tabW = d.tabPerEnd > 0 ? Math.max(18, Math.min(36, (d.tabPerEnd / totalLen) * barW * 2.0)) : 0;
 
           el.svgMarking.innerHTML =
@@ -1488,31 +1378,26 @@
               '</marker>' +
             '</defs>' +
             '<text x="' + barX + '" y="26" font-size="12" font-weight="800" fill="#0f172a">1 BATANG UTUH (b + a + c) — Total Potong: ' + fmt(totalLen) + ' cm</text>' +
-            // Dimensi atas
             '<line x1="' + barX + '" y1="48" x2="' + xF1 + '" y2="48" stroke="#475569" stroke-width="1.3" marker-start="url(#mArr)" marker-end="url(#mArr)"/>' +
             '<text x="' + ((barX + xF1) / 2) + '" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">b = ' + fmt(d.b) + ' cm</text>' +
             '<line x1="' + xF1 + '" y1="48" x2="' + xF2 + '" y2="48" stroke="#475569" stroke-width="1.3" marker-start="url(#mArr)" marker-end="url(#mArr)"/>' +
             '<text x="' + ((xF1 + xF2) / 2) + '" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">a = ' + fmt(d.a) + ' cm</text>' +
             '<line x1="' + xF2 + '" y1="48" x2="' + (barX + barW) + '" y2="48" stroke="#475569" stroke-width="1.3" marker-start="url(#mArr)" marker-end="url(#mArr)"/>' +
             '<text x="' + ((xF2 + barX + barW) / 2) + '" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">c = ' + fmt(d.cCut) + ' cm</text>' +
-            // Batang datar
             '<rect x="' + barX + '" y="' + barY + '" width="' + barW + '" height="' + flangeH + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" rx="2"/>' +
             '<line x1="' + barX + '" y1="' + (barY + flangeH) + '" x2="' + (barX + barW) + '" y2="' + (barY + flangeH) + '" stroke="#059669" stroke-width="4.5"/>' +
             (tabW > 0 ? (
               '<rect x="' + (barX + barW - tabW) + '" y="' + barY + '" width="' + tabW + '" height="' + flangeH + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>' +
               '<text x="' + (barX + barW - tabW / 2) + '" y="' + (barY + flangeH / 2 + 4) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Lidah</text>'
             ) : '') +
-            // V-Notch 1
             '<polygon points="' + (xF1 - v1) + ',' + barY + ' ' + (xF1 + v1) + ',' + barY + ' ' + xF1 + ',' + (barY + flangeH) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>' +
             '<line x1="' + xF1 + '" y1="' + (barY - 6) + '" x2="' + xF1 + '" y2="' + (barY + flangeH + 8) + '" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/>' +
-            '<text x="' + xF1 + '" y="' + (barY + flangeH + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">V1: ' + fmt(d.vCutAB) + ' cm</text>' +
+            '<text x="' + xF1 + '" y="' + (barY + flangeH + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">V ab: ' + fmt(d.vCutAB) + ' cm</text>' +
             '<text x="' + xF1 + '" y="' + (barY + flangeH + 35) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Tekuk ' + fmt(d.bendAB, 0) + '°</text>' +
-            // V-Notch 2
             '<polygon points="' + (xF2 - v2) + ',' + barY + ' ' + (xF2 + v2) + ',' + barY + ' ' + xF2 + ',' + (barY + flangeH) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>' +
             '<line x1="' + xF2 + '" y1="' + (barY - 6) + '" x2="' + xF2 + '" y2="' + (barY + flangeH + 8) + '" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/>' +
-            '<text x="' + xF2 + '" y="' + (barY + flangeH + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">V2: ' + fmt(d.vCutAC) + ' cm</text>' +
+            '<text x="' + xF2 + '" y="' + (barY + flangeH + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">V ac: ' + fmt(d.vCutAC) + ' cm</text>' +
             '<text x="' + xF2 + '" y="' + (barY + flangeH + 35) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">Tekuk ' + fmt(d.bendAC, 0) + '°</text>' +
-            // Penggaris kumulatif
             '<line x1="' + barX + '" y1="196" x2="' + (barX + barW) + '" y2="196" stroke="#0f172a" stroke-width="1.8"/>' +
             '<circle cx="' + barX + '" cy="196" r="4.5" fill="#0f172a"/>' +
             '<text x="' + barX + '" y="216" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">0 cm</text>' +
@@ -1525,16 +1410,14 @@
             '<circle cx="' + (barX + barW) + '" cy="196" r="4.5" fill="#0284c7"/>' +
             '<text x="' + (barX + barW) + '" y="216" text-anchor="end" font-size="10.5" font-weight="800" fill="#0284c7">' + fmt(totalLen) + ' cm</text>' +
             '<text x="' + (barX + barW) + '" y="231" text-anchor="end" font-size="9" fill="#64748b">Potong Akhir</text>' +
-            '<text x="' + (W / 2) + '" y="262" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Garis hijau (punggung kanal C) JANGAN DIPOTONG. Lipat keduanya ke arah dalam.</text>';
+            '<text x="' + (W / 2) + '" y="262" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Garis hijau (punggung kanal C) JANGAN DIPOTONG. Lipat keduanya ke dalam.</text>';
           return;
         }
 
-        // Mode Pisah (ab + c)
         var mainLen = d.b + d.a;
         var foldX = barX + barW * (d.b / mainLen);
         var halfV = Math.max(14, Math.min(48, (d.vCutAB / mainLen) * barW * 1.2));
-        var skurY = 198;
-        var skurH = 38;
+        var skurY = 198, skurH = 38;
         var skurW = Math.max(240, barW * Math.min(1, d.cCut / Math.max(mainLen, d.cCut)));
         var skurX = barX + (barW - skurW) / 2;
         var sTabW = d.tabPerEnd > 0 ? Math.max(22, Math.min(46, (d.tabPerEnd / d.cCut) * skurW * 1.8)) : 0;
@@ -1555,7 +1438,6 @@
           '<polygon points="' + (foldX - halfV) + ',' + barY + ' ' + (foldX + halfV) + ',' + barY + ' ' + foldX + ',' + (barY + flangeH) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>' +
           '<line x1="' + foldX + '" y1="' + (barY - 6) + '" x2="' + foldX + '" y2="' + (barY + flangeH + 8) + '" stroke="#059669" stroke-width="2" stroke-dasharray="3,2"/>' +
           '<text x="' + foldX + '" y="' + (barY + flangeH + 22) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">V-Notch ab: ' + fmt(d.vCutAB) + ' cm (Tekuk ' + fmt(d.bendAB, 0) + '°)</text>' +
-          // Batang Skur c
           '<text x="' + barX + '" y="178" font-size="12" font-weight="800" fill="#0f172a">2. BATANG SKUR (c) — Potong: ' + fmt(d.cCut) + ' cm ' + (d.tabPerEnd > 0 ? '(+2× lidah ' + fmt(d.tabPerEnd) + ' cm)' : '(tanpa lidah)') + '</text>' +
           '<rect x="' + skurX + '" y="' + skurY + '" width="' + skurW + '" height="' + skurH + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" rx="2"/>' +
           (sTabW > 0 ? (
@@ -1569,43 +1451,33 @@
           '<text x="' + (skurX + skurW) + '" y="' + (skurY + skurH + 18) + '" text-anchor="end" font-size="10" font-weight="700" fill="#0284c7">Ujung Atas (ke a): ' + fmt(d.angleAC) + '°</text>';
       }
 
-      // Update seluruh UI
       function updateAll() {
         var d = hitung();
 
-        if (!state.manualAC) {
+        if (state.mode === 'auto') {
           state.angleAC = Number(d.angleAC.toFixed(1));
           if (el.inputAngleAC) el.inputAngleAC.value = state.angleAC;
           if (el.sliderAngleAC) el.sliderAngleAC.value = state.angleAC;
         }
         if (el.acHint) el.acHint.textContent = 'bc: ' + fmt(d.angleBC) + '°';
 
-        if (state.mode === 'auto') {
-          state.bManual = Number(d.b.toFixed(1));
-          state.cManual = Number(d.cNet.toFixed(1));
-          if (el.inputB) el.inputB.value = state.bManual;
-          if (el.sliderB) el.sliderB.value = state.bManual;
-          if (el.inputC) el.inputC.value = state.cManual;
-          if (el.sliderC) el.sliderC.value = state.cManual;
-        }
-
         if (el.outA) el.outA.textContent = fmt(d.a) + ' cm';
         if (el.outB) el.outB.textContent = fmt(d.b) + ' cm';
         if (el.outBEff) el.outBEff.textContent = fmt(d.bEff) + ' cm';
         if (el.outTail) el.outTail.textContent = fmt(d.tail) + ' cm';
-        if (el.outAngleBadge) el.outAngleBadge.textContent = 'ab ' + fmt(d.angleAB, 0) + '° | ac ' + fmt(d.angleAC) + '° | bc ' + fmt(d.angleBC) + '°';
+        if (el.outAngleBadge) el.outAngleBadge.textContent = 'ac ' + fmt(d.angleAC) + '° | bc ' + fmt(d.angleBC) + '°';
         if (el.outCCut) el.outCCut.textContent = fmt(d.cCut) + ' cm';
         if (el.outCNet) el.outCNet.textContent = fmt(d.cNet) + ' cm';
         if (el.outCCutNote) {
           el.outCCutNote.textContent = state.useTab
-            ? (d.isSingle ? 'Panjang potong (+1× lidah ' + fmt(d.tabPerEnd) + ' cm)' : 'Panjang potong (+2× lidah ' + fmt(d.tabPerEnd) + ' cm)')
-            : 'Panjang potong (tanpa lidah tekuk)';
+            ? (d.isSingle ? 'Skur potong (+1× lidah 2,5 cm)' : 'Skur potong (+2× lidah 2,5 cm)')
+            : 'Skur potong (tanpa lidah tekuk)';
         }
 
         if (el.outVCutAB) el.outVCutAB.textContent = fmt(d.vCutAB) + ' cm';
-        if (el.outVCutSub) el.outVCutSub.textContent = 'Profil H = ' + fmt(d.profileH) + ' cm';
+        if (el.outVCutABSide) el.outVCutABSide.textContent = fmt(d.vCutAB / 2) + ' cm kiri / ' + fmt(d.vCutAB / 2) + ' cm kanan';
         if (el.outVCutAC) el.outVCutAC.textContent = fmt(d.vCutAC) + ' cm';
-        if (el.outBendSub) el.outBendSub.textContent = 'Tekuk ab ' + fmt(d.bendAB, 0) + '°';
+        if (el.outVCutACSide) el.outVCutACSide.textContent = fmt(d.vCutAC / 2) + ' cm kiri / ' + fmt(d.vCutAC / 2) + ' cm kanan';
 
         if (el.outTotalOne) el.outTotalOne.textContent = fmt(d.totalOneCm) + ' cm';
         if (el.outQtyLabel) el.outQtyLabel.textContent = 'Total Kebutuhan (' + d.qty + ' Siku)';
@@ -1646,15 +1518,13 @@
         renderMarkingSVG(d);
       }
 
-      // Sinkronisasi 2 arah angka & slider
-      function bindPair(numEl, sliderEl, key, onChange) {
+      function bindPair(numEl, sliderEl, key) {
         if (!numEl || !sliderEl) return;
         numEl.addEventListener('input', function () {
           var v = parseFloat(numEl.value);
           if (!Number.isNaN(v)) {
             state[key] = v;
             sliderEl.value = v;
-            if (onChange) onChange(v);
             updateAll();
           }
         });
@@ -1663,51 +1533,27 @@
           if (!Number.isNaN(v)) {
             state[key] = v;
             numEl.value = v;
-            if (onChange) onChange(v);
             updateAll();
           }
         });
       }
 
       bindPair(el.inputA, el.sliderA, 'a');
-      bindPair(el.inputB, el.sliderB, 'bManual', function () { state.mode = 'manual'; });
-      bindPair(el.inputC, el.sliderC, 'cManual', function () { state.mode = 'manual'; });
       bindPair(el.inputAngleAB, el.sliderAngleAB, 'angleAB');
       bindPair(el.inputAngleAC, el.sliderAngleAC, 'angleAC');
       bindPair(el.inputProfileH, el.sliderProfileH, 'profileH');
       bindPair(el.inputQty, el.sliderQty, 'qty');
 
-      // Mode Otomatis / Manual
-      function setMode(mode) {
-        state.mode = mode;
-        if (mode === 'auto') {
-          if (el.btnModeAuto) el.btnModeAuto.classList.add('active');
-          if (el.btnModeManual) el.btnModeManual.classList.remove('active');
-          if (el.manualPanel) el.manualPanel.classList.add('hidden');
-          if (el.modeDesc) el.modeDesc.innerHTML = 'Menggunakan rasio kuat: <strong>b = 1,25 × a</strong> dan <strong>c = 1,45 × a</strong>.';
-        } else {
-          if (el.btnModeManual) el.btnModeManual.classList.add('active');
-          if (el.btnModeAuto) el.btnModeAuto.classList.remove('active');
-          if (el.manualPanel) el.manualPanel.classList.remove('hidden');
-          if (el.modeDesc) el.modeDesc.textContent = 'Atur sendiri panjang b dan c sesuai kebutuhan ruang.';
-        }
-        updateAll();
-      }
-
-      if (el.btnModeAuto) el.btnModeAuto.addEventListener('click', function () { setMode('auto'); });
-      if (el.btnModeManual) el.btnModeManual.addEventListener('click', function () { setMode('manual'); });
-
-      // Metode 1 Batang Utuh / Pisah
       function setMethod(method) {
         state.method = method;
         if (method === 'single') {
           if (el.btnMethodSingle) el.btnMethodSingle.classList.add('active');
           if (el.btnMethodSplit) el.btnMethodSplit.classList.remove('active');
-          if (el.methodDesc) el.methodDesc.innerHTML = '1 batang utuh ditekuk di sudut <strong>ab</strong> dan <strong>ac</strong>. Lidah tekuk hanya 1× di ujung akhir <strong>c</strong>.';
+          if (el.methodDesc) el.methodDesc.innerHTML = '1 batang utuh ditekuk di <strong>ab</strong> &amp; <strong>ac</strong>. Lidah tekuk <strong>1×</strong> di ujung akhir <strong>c</strong>.';
         } else {
           if (el.btnMethodSplit) el.btnMethodSplit.classList.add('active');
           if (el.btnMethodSingle) el.btnMethodSingle.classList.remove('active');
-          if (el.methodDesc) el.methodDesc.innerHTML = 'Potongan 1 adalah <strong>b + a</strong> (ditekuk di sudut ab). Potongan 2 adalah batang <strong>c</strong> terpisah (2× lidah tekuk).';
+          if (el.methodDesc) el.methodDesc.innerHTML = 'Potongan 1: <strong>b + a</strong> (ditekuk di ab). Potongan 2: <strong>c</strong> terpisah (<strong>2×</strong> lidah tekuk).';
         }
         updateAll();
       }
@@ -1715,17 +1561,24 @@
       if (el.btnMethodSingle) el.btnMethodSingle.addEventListener('click', function () { setMethod('single'); });
       if (el.btnMethodSplit) el.btnMethodSplit.addEventListener('click', function () { setMethod('split'); });
 
-      // Toggle manual sudut ac
-      if (el.toggleManualAC) {
-        el.toggleManualAC.addEventListener('change', function () {
-          state.manualAC = el.toggleManualAC.checked;
-          if (el.inputAngleAC) el.inputAngleAC.disabled = !state.manualAC;
-          if (el.sliderAngleAC) el.sliderAngleAC.disabled = !state.manualAC;
-          updateAll();
-        });
+      function setMode(mode) {
+        state.mode = mode;
+        var isCustom = mode === 'custom';
+        if (el.btnModeAuto) el.btnModeAuto.classList.toggle('active', !isCustom);
+        if (el.btnModeCustom) el.btnModeCustom.classList.toggle('active', isCustom);
+        if (el.inputAngleAC) el.inputAngleAC.disabled = !isCustom;
+        if (el.sliderAngleAC) el.sliderAngleAC.disabled = !isCustom;
+        if (el.modeDesc) {
+          el.modeDesc.innerHTML = isCustom
+            ? 'Atur sudut <strong>ac</strong> manual untuk menyesuaikan kemiringan skur.'
+            : 'Rasio kuat: <strong>b = 1,25 × a</strong> dan <strong>c = 1,45 × a</strong>.';
+        }
+        updateAll();
       }
 
-      // Toggle lidah tekuk
+      if (el.btnModeAuto) el.btnModeAuto.addEventListener('click', function () { setMode('auto'); });
+      if (el.btnModeCustom) el.btnModeCustom.addEventListener('click', function () { setMode('custom'); });
+
       if (el.toggleTab) {
         el.toggleTab.addEventListener('change', function () {
           state.useTab = el.toggleTab.checked;
@@ -1738,13 +1591,11 @@
         });
       }
 
-      // Reset Default
       if (el.btnReset) {
         el.btnReset.addEventListener('click', function () {
           state.a = 45;
           state.angleAB = 90;
-          state.manualAC = false;
-          state.profileH = 7.5;
+          state.profileH = 3.5;
           state.useTab = true;
           state.qty = 2;
 
@@ -1752,11 +1603,8 @@
           if (el.sliderA) el.sliderA.value = 45;
           if (el.inputAngleAB) el.inputAngleAB.value = 90;
           if (el.sliderAngleAB) el.sliderAngleAB.value = 90;
-          if (el.toggleManualAC) el.toggleManualAC.checked = false;
-          if (el.inputAngleAC) el.inputAngleAC.disabled = true;
-          if (el.sliderAngleAC) el.sliderAngleAC.disabled = true;
-          if (el.inputProfileH) el.inputProfileH.value = 7.5;
-          if (el.sliderProfileH) el.sliderProfileH.value = 7.5;
+          if (el.inputProfileH) el.inputProfileH.value = 3.5;
+          if (el.sliderProfileH) el.sliderProfileH.value = 3.5;
           if (el.toggleTab) el.toggleTab.checked = true;
           if (el.inputQty) el.inputQty.value = 2;
           if (el.sliderQty) el.sliderQty.value = 2;
@@ -1767,34 +1615,31 @@
         });
       }
 
-      // Salin Ringkasan Potong
       if (el.btnCopy) {
         el.btnCopy.addEventListener('click', function () {
           var d = hitung();
           var lines = [
             '=== RINGKASAN POTONG SIKU BAJA RINGAN ===',
-            'Jumlah: ' + d.qty + ' buah siku',
-            'Metode: ' + (d.isSingle ? '1 Batang Utuh (a-b-c)' : 'Pisah (ab + c)'),
-            'Mode  : ' + (state.mode === 'auto' ? 'Otomatis Proporsional' : 'Kustom Manual'),
+            'Jumlah: ' + d.qty + ' pcs | Metode: ' + (d.isSingle ? '1 Batang Utuh (a-b-c)' : 'Pisah (ab + c)'),
             '----------------------------------------',
-            '• Dudukan Atas (a)       : ' + fmt(d.a) + ' cm',
-            '• Tiang Dinding (b)      : ' + fmt(d.b) + ' cm',
-            '• Segitiga Efektif (b_ef): ' + fmt(d.bEff) + ' cm',
-            '• Panjang Ekor (e)       : ' + fmt(d.tail) + ' cm',
-            '• Skur Bersih (c)        : ' + fmt(d.cNet) + ' cm',
-            '• Skur Potong            : ' + fmt(d.cCut) + ' cm ' + (state.useTab ? (d.isSingle ? '(+1x lidah 2,5 cm)' : '(+2x lidah 2,5 cm)') : '(tanpa lidah)'),
-            '• Sudut ab / ac / bc     : ' + fmt(d.angleAB, 0) + '° / ' + fmt(d.angleAC) + '° / ' + fmt(d.angleBC) + '°',
-            '• Coakan V-Notch ab      : ' + fmt(d.vCutAB) + ' cm (H=' + fmt(d.profileH) + ' cm)',
-            '• Coakan V-Notch ac      : ' + fmt(d.vCutAC) + ' cm',
+            '• Dudukan Atas (a)     : ' + fmt(d.a) + ' cm',
+            '• Tiang Dinding (b)    : ' + fmt(d.b) + ' cm',
+            '• Segitiga Efektif     : ' + fmt(d.bEff) + ' cm',
+            '• Panjang Ekor (e)     : ' + fmt(d.tail) + ' cm',
+            '• Skur Bersih (c)      : ' + fmt(d.cNet) + ' cm',
+            '• Skur Potong          : ' + fmt(d.cCut) + ' cm ' + (state.useTab ? (d.isSingle ? '(+1x lidah 2,5 cm)' : '(+2x lidah 2,5 cm)') : '(tanpa lidah)'),
+            '• Sudut ab / ac / bc   : ' + fmt(d.angleAB, 0) + '° / ' + fmt(d.angleAC) + '° / ' + fmt(d.angleBC) + '°',
+            '• V-Notch ab (H=' + fmt(d.profileH) + ')  : ' + fmt(d.vCutAB) + ' cm (' + fmt(d.vCutAB / 2) + ' kiri/kanan)',
+            '• V-Notch ac           : ' + fmt(d.vCutAC) + ' cm (' + fmt(d.vCutAC / 2) + ' kiri/kanan)',
+            '----------------------------------------',
+            'Total / 1 Siku : ' + fmt(d.totalOneCm) + ' cm',
+            'Total ' + d.qty + ' Siku   : ' + fmt(d.totalAllM, 2) + ' m (≈ ' + d.bars6m + ' batang 6m)',
             '----------------------------------------',
             'Daftar Marking (dari 0 cm):'
           ];
           d.markingList.forEach(function (m) {
             lines.push('  - ' + m.point + ' [' + m.dist + ']: ' + m.action);
           });
-          lines.push('----------------------------------------');
-          lines.push('Total / 1 Siku : ' + fmt(d.totalOneCm) + ' cm');
-          lines.push('Total ' + d.qty + ' Siku   : ' + fmt(d.totalAllM, 2) + ' m (≈ ' + d.bars6m + ' batang 6m)');
           lines.push('----------------------------------------');
           lines.push('Titik Dynabolt (dari sudut atas a-b):');
           d.dynabolts.forEach(function (pt, i) {
@@ -1818,14 +1663,12 @@
         });
       }
 
-      // Cetak
       if (el.btnPrint) {
         el.btnPrint.addEventListener('click', function () {
           window.print();
         });
       }
 
-      // Render awal langsung saat halaman siap
       updateAll();
     });
   </script>
